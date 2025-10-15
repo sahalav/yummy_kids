@@ -1,0 +1,57 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block content %}
+<div class="container my-5">
+  <h2 class="text-center mb-4">📦 My Orders</h2>
+
+  {% if orders %}
+  <div class="table-responsive">
+    <table class="table table-bordered table-striped text-center align-middle">
+      <thead class="table-warning">
+        <tr>
+          <th>Order ID</th>
+          <th>Date</th>
+          <th>Total</th>
+          <th>Status</th>
+          <th>View</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for order in orders %}
+        <tr>
+          <td>#{{ order.id }}</td>
+          <td>{{ order.created_at|date:"d M Y, h:i A" }}</td>
+          <td>₹{{ order.total_price }}</td>
+          <td>
+            {% if order.status == "Completed" %}
+            <span class="badge bg-success">{{ order.status }}</span>
+            {% elif order.status == "Pending" %}
+            <span class="badge bg-warning text-dark">{{ order.status }}</span>
+            {% else %}
+            <span class="badge bg-danger">{{ order.status }}</span>
+            {% endif %}
+          </td>
+          <td>
+            <a href="{% url 'order_success' order.id %}" class="btn btn-outline-primary btn-sm">View</a>
+          </td>
+          <td>
+  <a href="{% url 'order_success' order.id %}" class="btn btn-outline-primary btn-sm">View</a>
+  {% if order.status == "Pending" %}
+  <a href="{% url 'cancel_order' order.id %}" class="btn btn-outline-danger btn-sm">Cancel</a>
+  {% endif %}
+</td>
+
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+  {% else %}
+  <div class="text-center mt-5">
+    <h5>You haven’t placed any orders yet.</h5>
+    <a href="{% url 'meal_list' %}" class="btn btn-success mt-3">Shop Now</a>
+  </div>
+  {% endif %}
+</div>
+{% endblock %}

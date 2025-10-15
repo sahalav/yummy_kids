@@ -1,0 +1,46 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block content %}
+<div class="container my-5">
+    <h2 class="text-center mb-4">🛒 Your Cart</h2>
+
+    {% if cart.items.all %}
+    <table class="table table-striped shadow-sm">
+        <thead class="table-warning">
+            <tr>
+                <th>Meal</th>
+                <th>Quantity</th>
+                <th>Price</th>
+                <th>Subtotal</th>
+                <th>Action</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for item in cart.items.all %}
+            <tr>
+                <td>{{ item.meal.name }}</td>
+                <td>{{ item.quantity }}</td>
+                <td>₹{{ item.meal.price }}</td>
+                <td>₹{{ item.subtotal }}</td>
+                <td>
+                    <a href="{% url 'remove_from_cart' item.id %}" class="btn btn-danger btn-sm">Remove</a>
+                </td>
+            </tr>
+            {% endfor %}
+            <tr class="fw-bold">
+                <td colspan="3" class="text-end">Total:</td>
+                <td colspan="2">₹{{ cart.total_price }}</td>
+            </tr>
+        </tbody>
+    </table>
+
+    <div class="text-end mt-3">
+        <a href="{% url 'checkout' %}" class="btn btn-success">Proceed to Checkout</a>
+    </div>
+
+    {% else %}
+    <p class="text-center mt-4">Your cart is empty. <a href="{% url 'meal_list' %}">Shop Now</a></p>
+    {% endif %}
+</div>
+{% endblock %}

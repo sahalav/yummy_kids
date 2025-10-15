@@ -1,0 +1,68 @@
+
+
+.category-card {
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+.category-card:hover {
+  transform: translateY(-10px) scale(1.05);
+  box-shadow: 0 15px 30px rgba(0,0,0,0.2);
+}
+.category-card {
+    height: 300px; /* same height for all cards */
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+}
+
+.category-card img {
+    height: 150px; /* fixed image height */
+    object-fit: cover;
+}
+
+
+/* Meal Card Hover */
+.meal-card {
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+.meal-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 15px 30px rgba(0,0,0,0.15);
+}
+.carousel-img {
+  height: 400px;
+  object-fit: cover;
+}
+
+/* Badge */
+.badge {
+  font-size: 0.8rem;
+  padding: 0.4rem 0.6rem;
+  border-radius: 0.25rem;
+}
+
+.search-bar {
+  border-radius: 50px;
+  padding: 10px 20px;
+  border: 2px solid #ffc107;
+  box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+  transition: all 0.3s ease;
+}
+
+.search-bar:focus {
+  border-color: #ff5722;
+  box-shadow: 0 6px 12px rgba(255,87,34,0.3);
+  outline: none;
+}
+
+.search-btn {
+  border-radius: 50px;
+  background: linear-gradient(90deg, #ff9800, #ff5252);
+  color: #fff;
+  border: none;
+  transition: transform 0.3s ease;
+}
+
+.search-btn:hover {
+  transform: scale(1.05);
+}
+

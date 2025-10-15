@@ -1,0 +1,36 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block content %}
+<div class="d-flex justify-content-center mb-4">
+<form method="GET" action="{% url 'meal_list' %}" class="d-flex w-50 mb-4">
+  <input type="text" name="q" value="{{ request.GET.q }}" class="form-control me-2 search-bar" placeholder="Search for meals...">
+  <button type="submit" class="btn search-btn">Search</button>
+</form>
+
+</div>
+
+<h2 class="mb-4 text-center">All Meals</h2>
+<div class="row g-4">
+  {% for meal in meals %}
+  <div class="col-lg-3 col-md-4 col-sm-6">
+    <div class="card h-100 meal-card text-center">
+      {% if meal.image %}
+      <img src="{{ meal.image.url }}" class="card-img-top" alt="{{ meal.name }}">
+      {% else %}
+      <img src="{% static 'images/placeholder.jpg' %}" class="card-img-top" alt="No image">
+      {% endif %}
+      <div class="card-body">
+        <h5 class="fw-bold">{{ meal.name }}</h5>
+        <p class="text-muted small">{{ meal.description|truncatewords:12 }}</p>
+        <p class="fw-bold text-success">₹{{ meal.price }}</p>
+        <a href="{% url 'meal_detail' meal.pk %}" class="btn btn-outline-primary btn-sm">View</a>
+        <a href="{% url 'add_to_cart' meal.pk %}" class="btn btn-warning btn-sm">Add</a>
+      </div>
+    </div>
+  </div>
+  {% empty %}
+  <p class="text-center mt-4 text-muted">No meals found matching your search.</p>
+  {% endfor %}
+</div>
+{% endblock %}

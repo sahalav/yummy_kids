@@ -1,0 +1,42 @@
+{% extends "base.html" %}
+{% load static %}
+{% load custom_filters %}
+
+
+{% block content %}
+<div class="container my-5 text-center">
+    <div class="p-5 bg-light rounded shadow-sm">
+        <h1 class="text-success mb-3">🎉 Order Placed Successfully!</h1>
+        <p class="mb-3">Thank you, {{ order.user.username }}. Your order has been placed.</p>
+        <p class="mb-4"><strong>Order ID:</strong> {{ order.id }}</p>
+
+        <h4 class="mb-3">Order Summary</h4>
+        <table class="table table-bordered mx-auto" style="max-width: 600px;">
+            <thead class="table-warning">
+                <tr>
+                    <th>Meal</th>
+                    <th>Quantity</th>
+                    <th>Price</th>
+                    <th>Subtotal</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for item in order.items.all %}
+                <tr>
+                    <td>{{ item.meal.name }}</td>
+                    <td>{{ item.quantity }}</td>
+                    <td>₹{{ item.meal.price }}</td>
+                    <td>₹{{ item.meal.price|multiply:item.quantity }}</td>
+                </tr>
+                {% endfor %}
+                <tr class="fw-bold">
+                    <td colspan="3" class="text-end">Total:</td>
+                    <td>₹{{ order.total_price }}</td>
+                </tr>
+            </tbody>
+        </table>
+
+        <a href="{% url 'meal_list' %}" class="btn btn-primary mt-4">Continue Shopping</a>
+    </div>
+</div>
+{% endblock %}

@@ -1,0 +1,106 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block content %}
+
+
+<!-- Carousel -->
+<div id="mainCarousel" class="carousel slide mb-5" data-bs-ride="carousel">
+  <div class="carousel-inner">
+    {% for meal in carousel_meals %}
+    <div class="carousel-item {% if forloop.first %}active{% endif %}">
+      {% if meal.image %}
+      <img src="{{ meal.image.url }}" class="d-block w-100 carousel-img" alt="{{ meal.name }}">
+      {% else %}
+      <img src="{% static 'images/avocado-puree-baby-food.jpg'%}" class="d-block w-100 carousel-img" alt="No image">
+      {% endif %}
+      <div class="carousel-caption d-none d-md-block">
+        <h2 class="fw-bold">{{ meal.name }}</h2>
+        <a href="{% url 'meal_list' %}" class="btn btn-warning mt-3">Shop Now</a>
+      </div>
+    </div>
+    {% endfor %}
+  </div>
+  <button class="carousel-control-prev" type="button" data-bs-target="#mainCarousel" data-bs-slide="prev">
+    <span class="carousel-control-prev-icon"></span>
+  </button>
+  <button class="carousel-control-next" type="button" data-bs-target="#mainCarousel" data-bs-slide="next">
+    <span class="carousel-control-next-icon"></span>
+  </button>
+</div>
+
+<!-- Shop by Category -->
+<section class="py-5 bg-light">
+  <div class="container">
+    <h2 class="text-center mb-5 fw-bold">🍎 Shop by Category</h2>
+    <div class="row g-4">
+      {% for category in categories %}
+      <div class="col-lg-3 col-md-4 col-sm-6">
+        <div class="card category-card h-100 text-center shadow-sm border-0 rounded-4 overflow-hidden">
+          {% if category.image %}
+          <img src="{{ category.image.url }}" class="card-img-top" alt="{{ category.name }}">
+          {% else %}
+          <img src="{% static 'category_images\avocado-puree-baby-food_UHNAiiK.jpg' %}" class="card-img-top" alt="No image">
+          {% endif %}
+          <div class="card-body">
+            <h5 class="fw-bold">{{ category.name }}</h5>
+            <p class="text-muted small">{{ category.description|truncatewords:10 }}</p>
+            <a href="{% url 'meal_list_by_category' category.id %}" class="btn btn-outline-success btn-sm">Explore</a>
+          </div>
+        </div>
+      </div>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+<!-- Latest Meals -->
+<section class="py-5">
+  <div class="container">
+    <h2 class="text-center mb-5 fw-bold">🍲 Latest Meals</h2>
+    <div class="row g-4">
+      {% for meal in meals %}
+      <div class="col-lg-3 col-md-4 col-sm-6">
+        <div class="card meal-card h-100 text-center shadow-sm border-0 rounded-4 overflow-hidden position-relative">
+          <!-- 20% OFF Badge -->
+          <div class="badge bg-danger position-absolute top-0 start-0 m-2">20% OFF</div>
+
+          {% if meal.image %}
+          <img src="{{ meal.image.url }}" class="card-img-top" alt="{{ meal.name }}">
+          {% else %}
+          <img src="{% static 'images/placeholder.jpg' %}" class="card-img-top" alt="No image">
+          {% endif %}
+
+          <div class="card-body d-flex flex-column justify-content-between">
+            <h5 class="fw-bold">{{ meal.name }}</h5>
+            <p class="text-muted small">{{ meal.description|truncatewords:12 }}</p>
+            <p class="fw-bold text-success">₹{{ meal.price }}</p>
+            <div class="mt-auto d-flex justify-content-center gap-2">
+              <a href="{% url 'meal_detail' meal.pk %}" class="btn btn-outline-primary btn-sm">View</a>
+              <a href="{% url 'add_to_cart' meal.pk %}" class="btn btn-warning btn-sm">Add</a>
+            </div>
+          </div>
+        </div>
+      </div>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+<!-- Mission & Vision -->
+<section class="py-5 bg-light">
+  <div class="container">
+    <h2 class="text-center mb-5 fw-bold">🌟 Our Mission & Vision 🌟</h2>
+    <div class="row g-4">
+      <div class="col-md-6 col-12 text-center p-4 rounded-4 shadow-sm mission-card">
+        <h4 class="fw-bold mb-3 text-success">Our Mission</h4>
+        <p class="text-muted">Healthy, hygienic, ready-to-eat meals for babies & kids made with love.</p>
+      </div>
+      <div class="col-md-6 col-12 text-center p-4 rounded-4 shadow-sm vision-card">
+        <h4 class="fw-bold mb-3 text-primary">Our Vision</h4>
+        <p class="text-muted">Most trusted kids’ food brand spreading joy with tasty & nutritious meals.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+{% endblock %}

@@ -1,0 +1,70 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block content %}
+<div class="container my-5">
+    <h2 class="text-center mb-4">🛒 Checkout</h2>
+
+    {% if cart.items.all %}
+    <div class="row">
+        <!-- Order Summary -->
+        <div class="col-md-6 mb-4">
+            <div class="card shadow-sm p-3">
+                <h4>Order Summary</h4>
+                <table class="table">
+                    <thead class="table-warning">
+                        <tr>
+                            <th>Meal</th>
+                            <th>Qty</th>
+                            <th>Subtotal</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for item in cart.items.all %}
+                        <tr>
+                            <td>{{ item.meal.name }}</td>
+                            <td>{{ item.quantity }}</td>
+                            <td>₹{{ item.subtotal }}</td>
+                        </tr>
+                        {% endfor %}
+                        <tr class="fw-bold">
+                            <td colspan="2" class="text-end">Total:</td>
+                            <td>₹{{ cart.total_price }}</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+        <!-- Checkout Form -->
+        <div class="col-md-6 mb-4">
+            <div class="card shadow-sm p-3">
+                <h4>Billing Details</h4>
+                <form method="POST" action="{% url 'checkout' %}">
+                    {% csrf_token %}
+                    <div class="mb-3">
+                        <label for="full_name" class="form-label">Full Name</label>
+                        <input type="text" name="full_name" id="full_name" class="form-control" required>
+                    </div>
+                    <div class="mb-3">
+                        <label for="email" class="form-label">Email</label>
+                        <input type="email" name="email" id="email" class="form-control" required>
+                    </div>
+                    <div class="mb-3">
+                        <label for="address" class="form-label">Address</label>
+                        <textarea name="address" id="address" class="form-control" rows="3" required></textarea>
+                    </div>
+                    <div class="mb-3">
+                        <label for="phone" class="form-label">Phone</label>
+                        <input type="text" name="phone" id="phone" class="form-control" required>
+                    </div>
+                    <button type="submit" class="btn btn-success w-100">Place Order</button>
+                </form>
+            </div>
+        </div>
+    </div>
+    {% else %}
+    <p class="text-center mt-4">Your cart is empty. <a href="{% url 'meal_list' %}">Shop Now</a></p>
+    {% endif %}
+</div>
+{% endblock %}

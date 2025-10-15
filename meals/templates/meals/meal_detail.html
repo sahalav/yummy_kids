@@ -1,0 +1,23 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block content %}
+<div class="container py-5">
+  <div class="row">
+    <div class="col-md-6">
+      {% if meal.image %}
+      <img src="{{ meal.image.url }}" class="img-fluid rounded shadow-sm" alt="{{ meal.name }}">
+      {% else %}
+      <img src="{% static 'images/placeholder.jpg' %}" class="img-fluid rounded shadow-sm" alt="No image">
+      {% endif %}
+    </div>
+    <div class="col-md-6">
+      <h2 class="fw-bold">{{ meal.name }}</h2>
+      <p class="text-muted">{{ meal.description }}</p>
+      <h4 class="text-success fw-bold">₹{{ meal.price }}</h4>
+      <a href="{% url 'add_to_cart' meal.pk %}" class="btn btn-warning btn-lg mt-3">Add to Cart</a>
+      <a href="{% url 'meal_list' %}" class="btn btn-outline-secondary mt-3">Back to Meals</a>
+    </div>
+  </div>
+</div>
+{% endblock %}
