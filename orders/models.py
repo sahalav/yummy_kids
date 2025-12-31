@@ -2,10 +2,11 @@ from django.db import models
 from django.contrib.auth.models import User
 from meals.models import Meal
 
+
 class Order(models.Model):
     STATUS_CHOICES = [
         ('Pending', 'Pending'),
-        ('Completed', 'Completed'),
+        ('Paid', 'Paid'),
         ('Cancelled', 'Cancelled'),
     ]
 
@@ -20,8 +21,13 @@ class Order(models.Model):
     address = models.TextField()
     phone = models.CharField(max_length=20)
 
+    # 🔥 Payment fields
+    razorpay_order_id = models.CharField(max_length=100, blank=True, null=True)
+    razorpay_payment_id = models.CharField(max_length=100, blank=True, null=True)
+    razorpay_signature = models.CharField(max_length=200, blank=True, null=True)
+
     def __str__(self):
-        return f"Order #{self.id} by {self.user.username}"
+        return f"Order #{self.id} - {self.user.username}"
 
 
 class OrderItem(models.Model):
